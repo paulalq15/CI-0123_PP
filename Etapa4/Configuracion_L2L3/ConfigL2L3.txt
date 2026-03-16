@@ -1,0 +1,48 @@
+Configuración L2 - Equipo 2
+enable
+configure terminal
+no ip domain-lookup
+vlan 320
+name G3-E2-Isla2
+exit
+interface VLAN320
+ip address 172.16.123.34 255.255.255.240
+no shutdown
+exit
+interface range FastEthernet0/13 - 24
+switchport mode access
+switchport access vlan 320
+spanning-tree portfast
+exit
+interface GigabitEthernet0/2
+switchport mode trunk
+switchport trunk allowed vlan 310,320,330,340,350,360
+no shutdown
+exit
+ip dhcp pool VLAN320
+network 172.16.123.32 255.255.255.240
+default-router 172.16.123.33
+dns-server 8.8.8.8
+end
+write memory
+
+
+Configuración L3 - Equipo 2
+enable
+configure terminal
+vlan 320
+name G3-E2-Isla2
+exit
+interface Vlan320
+ip address 172.16.123.33 255.255.255.240
+no shutdown
+exit
+interface FastEthernet0/2
+switchport trunk encapsulation dot1q
+switchport mode trunk
+switchport trunk allowed vlan 320
+Switchport trunk native vlan 999
+no shutdown
+exit
+end
+write memory
